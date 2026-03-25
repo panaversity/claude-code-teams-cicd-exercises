@@ -1,0 +1,18 @@
+Run claude "Review this PR diff for security issues and bugs:
+  ...
+2026-03-20T14:23:01Z ##[group]Run Claude Code review
+2026-03-20T14:23:01Z claude "Review this PR diff for security issues and bugs:
+2026-03-20T14:23:02Z
+2026-03-20T14:23:02Z Welcome to Claude Code v1.2.3
+2026-03-20T14:23:02Z
+2026-03-20T14:23:02Z Waiting for input...
+2026-03-20T14:23:02Z
+... (no further output for 10 minutes)
+2026-03-20T14:33:02Z ##[error]The job running on runner GitHub Actions has exceeded the maximum execution time of 10 minutes.
+2026-03-20T14:33:02Z ##[error]The operation was canceled.
+2026-03-20T14:33:02Z Post job cleanup.
+2026-03-20T14:33:03Z Complete job
+
+DIAGNOSIS HINT: Claude Code started in interactive mode and waited for user input.
+The job timed out after 10 minutes with no response produced.
+The -p (--print) flag is required for non-interactive CI execution.

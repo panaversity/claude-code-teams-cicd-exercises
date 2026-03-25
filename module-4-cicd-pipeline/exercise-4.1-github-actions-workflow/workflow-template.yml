@@ -1,0 +1,41 @@
+# .github/workflows/claude-review.yml
+# TODO: Complete this workflow template
+
+name: Claude Code Review
+
+# TODO: Set the correct trigger
+# The workflow should trigger when someone comments "@claude review" on a PR
+on:
+  # HINT: Use issue_comment with types: [created]
+  # Add a condition to check for pull_request and the trigger phrase
+
+jobs:
+  review:
+    # TODO: Add the correct condition
+    # HINT: Check github.event.issue.pull_request and comment body
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # TODO: Add a step to get the PR diff
+      # HINT: Use gh pr diff with the PR number from the event
+
+      # TODO: Add a step to fetch existing review comments (for duplicate avoidance)
+      # HINT: Use gh pr view to get prior comments from the bot
+
+      # TODO: Add a step to run Claude Code review
+      # HINT: Use claude -p with:
+      #   --output-format json
+      #   --json-schema (from review-schema.json)
+      #   --allowedTools "Read,Bash(npm test *)"
+      # Remember: ANTHROPIC_API_KEY from secrets
+
+      # TODO: Add a step to post the review as a PR comment
+      # HINT: Use gh pr comment with jq to extract findings

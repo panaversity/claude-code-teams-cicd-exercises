@@ -1,0 +1,52 @@
+# BUG 4: Missing --allowedTools (Claude cannot run tests or read files)
+# BUG 5: Triggers on push to main instead of pull_request events
+
+name: Claude Test Generation
+
+# BUG 5: Wrong trigger. Should trigger on pull_request, not push to main.
+# Test suggestions should run on PRs, not after code is already merged.
+on:
+  push:
+    branches: [main]
+
+jobs:
+  suggest-tests:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Get changed files
+        id: changes
+        run: |
+          echo "files=$(git diff --name-only HEAD~1 | tr '\n' ' ')" >> $GITHUB_OUTPUT
+
+      # BUG 4: No --allowedTools specified.
+      # Claude needs Read to examine source files and Bash to run existing tests.
+      # Without --allowedTools, the CI step will fail because no tools are permitted.
+      - name: Suggest tests
+        run: |
+          claude -p "Review these changed files and suggest additional test cases:
+          ${{ steps.changes.outputs.files }}
+
+          Read the existing test files first to avoid suggesting duplicate scenarios.
+          Output your suggestions as a numbered list." \
+            --output-format json \
+            > test_suggestions.json
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Post suggestions
+        if: github.event_name == 'pull_request'
+        run: |
+          SUGGESTIONS=$(jq -r '.result' test_suggestions.json)
+          gh pr comment ${{ github.event.pull_request.number }} \
+            --body "## Suggested Test Cases
+
+          $SUGGESTIONS"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

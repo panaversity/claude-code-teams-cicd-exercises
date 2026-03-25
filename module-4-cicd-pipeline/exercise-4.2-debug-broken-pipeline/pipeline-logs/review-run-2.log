@@ -1,0 +1,24 @@
+Run claude -p "Review this PR diff for security issues and bugs:
+  ...
+2026-03-20T15:01:12Z ##[group]Run Claude Code review
+2026-03-20T15:01:12Z claude -p "Review this PR diff..."
+2026-03-20T15:01:45Z Review complete. Output written to review_output.json
+2026-03-20T15:01:45Z ##[endgroup]
+
+2026-03-20T15:01:46Z ##[group]Post review comment
+2026-03-20T15:01:46Z FINDINGS=$(jq -r '.result' review_output.json)
+2026-03-20T15:01:46Z
+2026-03-20T15:01:46Z WARNING: .result field contains free-text summary, not structured findings.
+2026-03-20T15:01:46Z The --json-schema flag was used, so structured findings are in .structured_output
+2026-03-20T15:01:46Z
+2026-03-20T15:01:47Z Posted comment #14 to PR #42
+2026-03-20T15:01:47Z ##[endgroup]
+
+NOTE: This is the SECOND run on the same PR.
+Comment #12 (from the first run) already contains the same findings.
+Comment #14 now duplicates comment #12.
+The PR now has TWO identical review comments.
+
+DIAGNOSIS HINT: Two issues visible here:
+1. The jq command extracts .result instead of .structured_output
+2. No step checks for existing review comments before posting

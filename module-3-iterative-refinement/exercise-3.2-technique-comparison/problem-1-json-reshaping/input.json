@@ -1,0 +1,32 @@
+{
+  "company": "WidgetCorp",
+  "departments": [
+    {
+      "name": "Engineering",
+      "manager": "Alice Chen",
+      "employees": [
+        {"id": 101, "name": "Bob Smith", "title": "Senior Engineer", "salary": 145000},
+        {"id": 102, "name": "Carol Davis", "title": "Engineer", "salary": 120000},
+        {"id": 103, "name": "Dan Wilson", "title": "Junior Engineer", "salary": 95000},
+        {"id": 104, "name": "Eve Johnson", "title": "Staff Engineer", "salary": 175000}
+      ]
+    },
+    {
+      "name": "Design",
+      "manager": "Frank Lee",
+      "employees": [
+        {"id": 201, "name": "Grace Kim", "title": "Senior Designer", "salary": 130000},
+        {"id": 202, "name": "Hank Brown", "title": "Designer", "salary": 105000}
+      ]
+    },
+    {
+      "name": "Product",
+      "manager": "Iris Wang",
+      "employees": [
+        {"id": 301, "name": "Jack Taylor", "title": "Product Manager", "salary": 140000},
+        {"id": 302, "name": "Kate Martin", "title": "Senior PM", "salary": 160000},
+        {"id": 303, "name": "Leo Garcia", "title": "Associate PM", "salary": 100000}
+      ]
+    }
+  ]
+}

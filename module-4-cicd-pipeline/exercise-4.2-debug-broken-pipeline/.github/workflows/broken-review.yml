@@ -1,0 +1,61 @@
+# BUG 1: Missing -p flag (Claude hangs waiting for interactive input)
+# BUG 2: Uses .result instead of .structured_output when --json-schema is used
+# BUG 3: No duplicate comment avoidance (posts same findings on every push)
+
+name: Claude Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Get PR diff
+        run: |
+          gh pr diff ${{ github.event.pull_request.number }} > pr_diff.txt
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # BUG 1: Missing -p flag. This will hang in CI.
+      - name: Run Claude Code review
+        run: |
+          claude "Review this PR diff for security issues and bugs:
+
+          $(cat pr_diff.txt)
+
+          Focus on actionable findings only." \
+            --output-format json \
+            --json-schema '{"type":"object","properties":{"findings":{"type":"array","items":{"type":"object","properties":{"severity":{"type":"string"},"file":{"type":"string"},"description":{"type":"string"}}}},"summary":{"type":"string"}},"required":["findings","summary"]}' \
+            --allowedTools "Read" \
+            > review_output.json
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      # BUG 2: Uses .result instead of .structured_output
+      # When --json-schema is used, findings are in structured_output, not result
+      - name: Post review comment
+        run: |
+          FINDINGS=$(jq -r '.result' review_output.json)
+          gh pr comment ${{ github.event.pull_request.number }} \
+            --body "## Claude Code Review
+
+          $FINDINGS
+
+          ---
+          *Automated review by Claude Code*"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # BUG 3: No step to check for existing review comments
+      # Every push to the PR will post duplicate findings

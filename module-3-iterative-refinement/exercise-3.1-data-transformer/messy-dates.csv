@@ -1,0 +1,31 @@
+id,original,notes
+1,"March 5th, 2024",Full month with ordinal suffix
+2,"Jan 15, 2023",Abbreviated month
+3,"03/05/2024",US slash format MM/DD/YYYY
+4,"2024.03.05",Dot separated YMD
+5,"03-05-24",Dash with two-digit year
+6,"2024-3-5",Missing zero padding
+7,"  March  5,  2024  ",Extra whitespace
+8,"5 March 2024",European day-first order
+9,"February 28th, 2024",End of month
+10,"Dec 31, 2023",End of year
+11,"12/25/2023",Christmas US format
+12,"2023.12.25",Christmas dot format
+13,"01-01-24",New Year two-digit year
+14,"2024-1-1",New Year no padding
+15,"  January  1,  2024  ",New Year with spaces
+16,"1 January 2024",New Year European
+17,"April 30th, 2024",Month boundary
+18,"Sep 7, 2023",Single-digit day abbreviated
+19,"09/07/2023",Single-digit day slash format
+20,"2023.09.07",Single-digit day dot format
+21,"09-07-23",Single-digit day two-digit year
+22,"2023-9-7",Single-digit day no padding
+23,"  September  7,  2023  ",Single-digit day with spaces
+24,"7 September 2023",Single-digit day European
+25,"November 11th, 2023",Veterans Day
+26,"Jul 4, 2024",Independence Day abbreviated
+27,"07/04/2024",Independence Day slash
+28,"2024.07.04",Independence Day dot
+29,"10-31-23",Halloween two-digit year
+30,"  October  31,  2023  ",Halloween with spaces

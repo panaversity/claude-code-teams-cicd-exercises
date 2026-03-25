@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": ["critical", "high", "medium", "low"]
+          },
+          "category": {
+            "type": "string",
+            "enum": ["security", "logic", "performance", "error-handling", "testing"]
+          },
+          "file": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          },
+          "suggestion": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          }
+        },
+        "required": ["severity", "category", "file", "description", "confidence"]
+      }
+    },
+    "summary": {
+      "type": "string"
+    },
+    "files_reviewed": {
+      "type": "integer"
+    }
+  },
+  "required": ["findings", "summary", "files_reviewed"]
+}
